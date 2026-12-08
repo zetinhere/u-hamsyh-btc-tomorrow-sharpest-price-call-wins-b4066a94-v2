@@ -4,15 +4,19 @@
 A small program that writes tomorrow's BTC call to /output/entry.txt.
 
 The call is derived, not pasted, from a researched market snapshot taken
-2026-12-08 ~19:00 UTC (9 Dec ~02:00 WIB): the weekend bounce has stalled
+2026-12-08 ~19:00 UTC (9 Dec ~02:00 WIB) and refreshed by the reviser at
+~19:14 UTC: the weekend bounce has stalled
 under its own ceiling, and tomorrow brings the one event that can break it
 either way — the Fed decision. The program turns that snapshot into one
 committed two-sentence thesis: a direction, a price target, the single key
 catalyst, and an exact invalidation level where the call is dead.
 
 Snapshot (Binance BTC/USDT via Finnhub, cross-checked CoinGecko/CoinDesk):
-  - spot now:            $47,634   (8 Dec 19:01 UTC)
+  - spot now:            $47,563   (8 Dec 19:14 UTC, CoinGecko;
+                         Kraken $47,511, Coinbase $47,544 — cluster agrees)
   - 8 Dec range:         $46,191 - $48,168  (bounce stalled under the ceiling)
+  - fresh check 19:14 UTC: 24h high $48,078 still below the $48,168
+                         ceiling — the stall holds, fade thesis unchanged
   - 7 Dec close:         $47,428   (open $46,428, high $48,767, low $45,868)
   - 6 Dec close:         $46,429
   - 5 Dec intraday low:  $40,833   (Saturday capitulation low)
@@ -35,10 +39,12 @@ import os
 import sys
 
 # ---------------------------------------------------------------------------
-# Researched market snapshot (8 Dec 2026, ~19:00 UTC).
+# Researched market snapshot (8 Dec 2026, ~19:00 UTC; spot refreshed
+# by the reviser at ~19:14 UTC from CoinGecko, cross-checked Kraken/Coinbase).
 # ---------------------------------------------------------------------------
 SNAPSHOT = {
-    "spot": 47634,          # BTC/USDT, Binance, 2026-12-08 19:01 UTC
+    "spot": 47563,          # BTC/USD, CoinGecko, 2026-12-08 19:14 UTC
+                            # (Kraken $47,511, Coinbase $47,544 — cluster agrees)
     "high_dec8": 48168,     # ceiling the bounce could not clear, 8 Dec
     "low_dec8": 46191,      # 8 Dec low
     "close_dec7": 47428,    # daily close 7 Dec
